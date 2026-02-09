@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente de Tese - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #9b59b6;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            height: 100vh;
+        }
+        
+        /* Tela de Login */
+        .login-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+        
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .login-left h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .login-left p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        
+        .login-features {
+            margin-top: 40px;
+            text-align: left;
+            max-width: 400px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: white;
+        }
+        
+        .login-form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #777;
+        }
+        
+        .login-form {
+            width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .remember-me input {
+            cursor: pointer;
+        }
+        
+        .forgot-password {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .login-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: #777;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #ddd;
+        }
+        
+        .divider span {
+            padding: 0 15px;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .social-btn.google {
+            color: #DB4437;
+        }
+        
+        .social-btn.microsoft {
+            color: #00A4EF;
+        }
+        
+        .register-link {
+            text-align: center;
+            color: #777;
+        }
+        
+        .register-link a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Aplicação Principal (oculta inicialmente) */
+        .app-container {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* CSS da Aplicação Principal */
+        .app-container.active {
+            display: flex;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 60px;
+        }
+        
+        .sidebar-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .sidebar-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .menu-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--secondary-color);
+        }
+        
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .topbar {
+            height: 60px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 90;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .menu-toggle {
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f5f7fa;
+        }
+        
+        .tab-content {
+            display: none;
+            height: 100%;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Botão de Logout */
+        .logout-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Editor */
+        .editor-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .editor-toolbar {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: white;
+        }
+        
+        .toolbar-group {
+            display: flex;
+            gap: 5px;
+            border-right: 1px solid #eee;
+            padding-right: 10px;
+        }
+        
+        .toolbar-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #555;
+            transition: all 0.2s;
+        }
+        
+        .toolbar-btn:hover {
+            background-color: #e9ecef;
+            color: var(--primary-color);
+        }
+        
+        .abtn-format {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .editor {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            outline: none;
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 500px;
+        }
+        
+        .editor:empty:before {
+            content: attr(data-placeholder);
+            color: #999;
+        }
+        
+        .editor:focus {
+            outline: none;
+        }
+        
+        /* Biblioteca de Referências */
+        .library-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .library-search {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .library-search .search-box {
+            flex: 1;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .reference-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .reference-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reference-type {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .reference-type.article {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .reference-type.book {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .reference-type.thesis {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .reference-content {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .reference-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #777;
+        }
+        
+        .reference-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .action-btn.primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .action-btn.secondary {
+            background-color: #f8f9fa;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        
+        .action-btn.excel {
+            background-color: #217346;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Projetos */
+        .projects-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .project-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+        
+        .project-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 20px;
+        }
+        
+        /* Busca Acadêmica - ATUALIZADA */
+        .search-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .search-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 8px 16px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .category-btn:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        .category-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .search-engines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .search-engine {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .search-engine:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .engine-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .engine-info {
+            flex: 1;
+        }
+        
+        .engine-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .engine-description {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .engine-area {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+        
+        /* Cores específicas para cada motor de busca */
+        .semantic-scholar { background-color: #1857b3; }
+        .base { background-color: #0077cc; }
+        .core { background-color: #ff6b35; }
+        .bdtd { background-color: #00a859; }
+        .oatd { background-color: #8a2be2; }
+        .scielo { background-color: #ed1c24; }
+        .pubmed { background-color: #3366cc; }
+        .doaj { background-color: #2e8b57; }
+        .capes { background-color: #004b87; }
+        .dialnet { background-color: #dc143c; }
+        .google-scholar { background-color: #4285F4; }
+        .scihub { background-color: #3B7F4C; }
+        .ieee { background-color: #00629B; }
+        .springer { background-color: #00843D; }
+        .scopus { background-color: #E63827; }
+        
+        /* Tarefas */
+        .tasks-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .task-list {
+            margin-top: 20px;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+        
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .task-checkbox.checked {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+        
+        .task-details {
+            flex: 1;
+        }
+        
+        .task-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .task-due {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* Configurações */
+        .settings-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .setting-group {
+            margin-bottom: 30px;
+        }
+        
+        .setting-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .setting-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--success-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        /* Notificações */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification.warning {
+            background-color: var(--warning-color);
+        }
+        
+        .notification.danger {
+            background-color: var(--danger-color);
+        }
+        
+        /* Modal de recuperação de senha */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .login-left {
+                padding: 30px;
+            }
+            
+            .login-left h1 {
+                font-size: 2rem;
+            }
+            
+            .sidebar {
+                position: absolute;
+                left: -100%;
+                height: 100%;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .search-box {
+                width: 200px;
+            }
+            
+            .search-engines-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .login-left {
+                display: none;
+            }
+            
+            .login-right {
+                padding: 20px;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 150px;
+            }
+            
+            .document-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-engines-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-left">
+            <div style="margin-bottom: 30px;">
+                <i class="fas fa-graduation-cap fa-4x" style="margin-bottom: 20px;"></i>
+                <h1>Assistente de Tese</h1>
+                <p>Sua plataforma completa para produção acadêmica com formatação ABNT automática, gerenciamento de referências e colaboração em equipe.</p>
+            </div>
+            
+            <div class="login-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div>
+                        <h3>Editor ABNT Inteligente</h3>
+                        <p>Formatação automática conforme as normas da ABNT</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <h3>Biblioteca de Referências</h3>
+                        <p>Organize e cite suas fontes bibliográficas</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div>
+                        <h3>Salvamento Automático</h3>
+                        <p>Seu trabalho é salvo automaticamente na nuvem</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-form-container">
+                <div class="login-header">
+                    <h2>Bem-vindo de volta</h2>
+                    <p>Faça login para acessar sua conta</p>
+                </div>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="email">E-mail</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-input" id="email" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Senha</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input" id="password" placeholder="Sua senha" required>
+                        </div>
+                    </div>
+                    
+                    <div class="login-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password" id="forgotPasswordLink">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Entrar</button>
+                    
+                    <div class="divider">
+                        <span>Ou continue com</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" class="social-btn microsoft">
+                            <i class="fab fa-microsoft"></i>
+                            <span>Microsoft</span>
+                        </button>
+                    </div>
+                    
+                    <div class="register-link">
+                        <span>Não tem uma conta? </span>
+                        <a href="#" id="registerLink">Cadastre-se</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Aplicação Principal (será mostrada após login) -->
+    <div class="app-container" id="appContainer">
+        <!-- Conteúdo será inserido via JavaScript -->
+    </div>
+    
+    <!-- Modal de Recuperação de Senha -->
+    <div class="modal" id="recoveryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Recuperar Senha</h3>
+                <button class="modal-close" id="closeRecoveryModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 20px;">Digite seu e-mail para receber um link de recuperação de senha.</p>
+                
+                <form id="recoveryForm">
+                    <div class="form-group">
+                        <label class="form-label" for="recoveryEmail">E-mail</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-input" id="recoveryEmail" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions" style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+                        <button type="button" class="social-btn" id="cancelRecovery" style="padding: 10px 20px;">Cancelar</button>
+                        <button type="submit" class="login-btn" style="width: auto; padding: 10px 30px;">Enviar Link</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Registro -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Criar Nova Conta</h3>
+                <button class="modal-close" id="closeRegisterModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Nome Completo</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" class="form-input" id="registerName" placeholder="Seu nome completo" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">E-mail</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-input" id="registerEmail" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerInstitution">Instituição</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-university input-icon"></i>
+                            <input type="text" class="form-input" id="registerInstitution" placeholder="Sua instituição de ensino">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerCourse">Curso/Nível</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-graduation-cap input-icon"></i>
+                            <select class="form-input" id="registerCourse" style="padding-left: 45px; appearance: none;">
+                                <option value="">Selecione seu nível acadêmico</option>
+                                <option value="graduation">Graduação</option>
+                                <option value="masters">Mestrado</option>
+                                <option value="phd">Doutorado</option>
+                                <option value="postdoc">Pós-doutorado</option>
+                                <option value="professor">Professor/Pesquisador</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Senha</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input" id="registerPassword" placeholder="Crie uma senha" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerConfirmPassword">Confirmar Senha</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input" id="registerConfirmPassword" placeholder="Confirme sua senha" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" required style="margin-top: 3px;">
+                            <span style="font-size: 0.9rem;">
+                                Concordo com os <a href="#" style="color: var(--secondary-color);">Termos de Serviço</a> e 
+                                <a href="#" style="color: var(--secondary-color);">Política de Privacidade</a> do Assistente de Tese.
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions" style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+                        <button type="button" class="social-btn" id="cancelRegister" style="padding: 10px 20px;">Cancelar</button>
+                        <button type="submit" class="login-btn" style="width: auto; padding: 10px 30px;">Criar Conta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Exportação Excel -->
+    <div class="modal" id="excelExportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Exportar Biblioteca para Excel</h3>
+                <button class="modal-close" id="closeExcelModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <p style="margin-bottom: 20px;">Selecione as informações que deseja incluir na planilha Excel:</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" checked class="excel-option" data-field="reference" style="margin-right: 10px;">
+                            <span>Referência bibliográfica completa (ABNT)</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" checked class="excel-option" data-field="authors" style="margin-right: 10px;">
+                            <span>Autores (separados)</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" checked class="excel-option" data-field="title" style="margin-right: 10px;">
+                            <span>Título</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" checked class="excel-option" data-field="source" style="margin-right: 10px;">
+                            <span>Fonte/Publicação</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" checked class="excel-option" data-field="year" style="margin-right: 10px;">
+                            <span>Ano</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" class="excel-option" data-field="pages" style="margin-right: 10px;">
+                            <span>Páginas</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" class="excel-option" data-field="doi" style="margin-right: 10px;">
+                            <span>DOI/URL</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" checked class="excel-option" data-field="type" style="margin-right: 10px;">
+                            <span>Tipo (Artigo, Livro, etc.)</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" class="excel-option" data-field="tags" style="margin-right: 10px;">
+                            <span>Tags/Palavras-chave</span>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; margin-bottom: 12px; cursor: pointer;">
+                            <input type="checkbox" class="excel-option" data-field="added" style="margin-right: 10px;">
+                            <span>Data de adição</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" style="margin-top: 20px;">Formato do arquivo</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="radio" name="excelFormat" value="xlsx" checked>
+                            <span>Excel (.xlsx) - Formato moderno</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="radio" name="excelFormat" value="csv">
+                            <span>CSV (.csv) - Compatível com qualquer editor</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Nome do arquivo</label>
+                    <input type="text" class="form-input" id="excelFilename" value="biblioteca_referencias" style="padding-left: 15px;">
+                </div>
+                
+                <div class="form-actions" style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+                    <button type="button" class="social-btn" id="cancelExcelExport" style="padding: 10px 20px;">Cancelar</button>
+                    <button type="button" class="login-btn" id="confirmExcelExport" style="width: auto; padding: 10px 30px;">
+                        <i class="fas fa-file-excel"></i> Exportar para Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notificação -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Login realizado com sucesso!</span>
+    </div>
+
+    <!-- Biblioteca SheetJS para exportação Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        // ============================================
+        // VARIÁVEIS GLOBAIS E INICIALIZAÇÃO
+        // ============================================
+        
+        // Elementos da tela de login
+        const loginContainer = document.getElementById('loginContainer');
+        const appContainer = document.getElementById('appContainer');
+        const loginForm = document.getElementById('loginForm');
+        const recoveryModal = document.getElementById('recoveryModal');
+        const registerModal = document.getElementById('registerModal');
+        const excelExportModal = document.getElementById('excelExportModal');
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const registerLink = document.getElementById('registerLink');
+        const closeRecoveryModal = document.getElementById('closeRecoveryModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const closeExcelModal = document.getElementById('closeExcelModal');
+        const cancelRecovery = document.getElementById('cancelRecovery');
+        const cancelRegister = document.getElementById('cancelRegister');
+        const cancelExcelExport = document.getElementById('cancelExcelExport');
+        const recoveryForm = document.getElementById('recoveryForm');
+        const registerForm = document.getElementById('registerForm');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const confirmExcelExport = document.getElementById('confirmExcelExport');
+        
+        // Dados de usuários de exemplo
+        const users = [
+            {
+                email: "joao.silva@email.com",
+                password: "senha123",
+                name: "João Silva",
+                institution: "Universidade Federal de São Paulo",
+                course: "phd",
+                avatar: "JS"
+            },
+            {
+                email: "maria.santos@email.com",
+                password: "teste456",
+                name: "Maria Santos",
+                institution: "Universidade de São Paulo",
+                course: "masters",
+                avatar: "MS"
+            }
+        ];
+        
+        // Dados de exemplo para a biblioteca
+        const sampleReferences = [
+            {
+                id: 1,
+                type: "article",
+                authors: "SILVA, João; SANTOS, Maria",
+                title: "A importância da normatização em trabalhos acadêmicos",
+                source: "Revista Brasileira de Educação",
+                year: "2022",
+                pages: "p. 40-55",
+                doi: "10.1234/rbe.2022.123",
+                tags: "normatização, ABNT, educação",
+                added: "2023-10-01"
+            },
+            {
+                id: 2,
+                type: "book",
+                authors: "ALVES, Rubem",
+                title: "Filosofia da Ciência: introdução ao jogo e suas regras",
+                source: "Editora Loyola",
+                year: "2019",
+                pages: "320 p.",
+                doi: "",
+                tags: "filosofia, ciência, metodologia",
+                added: "2023-09-15"
+            },
+            {
+                id: 3,
+                type: "thesis",
+                authors: "OLIVEIRA, Carla M.",
+                title: "Ferramentas computacionais para apoio à escrita acadêmica",
+                source: "Tese de Doutorado, Universidade de São Paulo",
+                year: "2021",
+                pages: "210 p.",
+                doi: "10.5678/usp.2021.456",
+                tags: "ferramentas, escrita, tecnologia",
+                added: "2023-09-10"
+            }
+        ];
+
+        // Dados dos motores de busca acadêmica
+        const academicSearchEngines = [
+            {
+                id: "semantic-scholar",
+                name: "Semantic Scholar",
+                url: "https://www.semanticscholar.org/",
+                description: "Motor de busca acadêmico com IA para compreensão semântica",
+                area: "Multidisciplinar",
+                icon: "fas fa-brain"
+            },
+            {
+                id: "base",
+                name: "BASE",
+                url: "https://www.base-search.net/",
+                description: "Bielefeld Academic Search Engine - um dos maiores motores de busca acadêmica",
+                area: "Multidisciplinar",
+                icon: "fas fa-search"
+            },
+            {
+                id: "core",
+                name: "CORE",
+                url: "https://core.ac.uk/",
+                description: "Repositório de acesso aberto com milhões de artigos",
+                area: "Acesso Aberto",
+                icon: "fas fa-database"
+            },
+            {
+                id: "bdtd",
+                name: "BDTD",
+                url: "http://bdtd.ibict.br/",
+                description: "Biblioteca Digital Brasileira de Teses e Dissertações",
+                area: "Teses Brasileiras",
+                icon: "fas fa-book"
+            },
+            {
+                id: "oatd",
+                name: "OATD",
+                url: "https://oatd.org/",
+                description: "Open Access Theses and Dissertations - Teses e dissertações em acesso aberto",
+                area: "Teses Internacionais",
+                icon: "fas fa-graduation-cap"
+            },
+            {
+                id: "scielo",
+                name: "SciELO",
+                url: "https://www.scielo.org/",
+                description: "Scientific Electronic Library Online - Periódicos científicos da América Latina",
+                area: "Periódicos Latino-Americanos",
+                icon: "fas fa-globe-americas"
+            },
+            {
+                id: "pubmed",
+                name: "PubMed",
+                url: "https://pubmed.ncbi.nlm.nih.gov/",
+                description: "Base de dados de citações e resumos na área biomédica",
+                area: "Biomedicina & Saúde",
+                icon: "fas fa-heartbeat"
+            },
+            {
+                id: "doaj",
+                name: "DOAJ",
+                url: "https://doaj.org/",
+                description: "Directory of Open Access Journals - Diretório de periódicos em acesso aberto",
+                area: "Periódicos Acesso Aberto",
+                icon: "fas fa-unlock"
+            },
+            {
+                id: "capes",
+                name: "Portal CAPES",
+                url: "https://www.periodicos.capes.gov.br/",
+                description: "Portal de Periódicos da CAPES - Acesso a conteúdos científicos",
+                area: "Periódicos (Brasil)",
+                icon: "fas fa-university"
+            },
+            {
+                id: "dialnet",
+                name: "Dialnet",
+                url: "https://dialnet.unirioja.es/",
+                description: "Hemeroteca virtual de artigos ibero-americanos em várias áreas",
+                area: "Ibero-Americano",
+                icon: "fas fa-language"
+            },
+            {
+                id: "google-scholar",
+                name: "Google Scholar",
+                url: "https://scholar.google.com/",
+                description: "Busca ampla de artigos científicos, teses e livros acadêmicos",
+                area: "Multidisciplinar",
+                icon: "fab fa-google"
+            },
+            {
+                id: "scihub",
+                name: "Sci-Hub",
+                url: "https://sci-hub.se/",
+                description: "Acesso a artigos científicos pagos através de DOI ou URL",
+                area: "Acesso a Artigos",
+                icon: "fas fa-unlock-alt"
+            },
+            {
+                id: "ieee",
+                name: "IEEE Xplore",
+                url: "https://ieeexplore.ieee.org/",
+                description: "Biblioteca digital da IEEE com artigos de engenharia e tecnologia",
+                area: "Engenharia & Tecnologia",
+                icon: "fas fa-bolt"
+            },
+            {
+                id: "springer",
+                name: "SpringerLink",
+                url: "https://link.springer.com/",
+                description: "Plataforma com livros, artigos e revistas científicas",
+                area: "Multidisciplinar",
+                icon: "fas fa-leaf"
+            },
+            {
+                id: "scopus",
+                name: "Scopus",
+                url: "https://www.scopus.com/",
+                description: "Base de dados de citações e resumos com ferramentas de análise",
+                area: "Citações & Análise",
+                icon: "fas fa-chart-line"
+            }
+        ];
+
+        // Usuário atual
+        let currentUser = null;
+        
+        // ============================================
+        // FUNÇÕES DE UTILIDADE
+        // ============================================
+        
+        // Função para mostrar notificações
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = 'notification';
+            notification.classList.add(type);
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Verificar se há sessão ativa no localStorage
+        function checkExistingSession() {
+            const savedSession = localStorage.getItem('thesisAssistantSession');
+            if (savedSession) {
+                const session = JSON.parse(savedSession);
+                // Verificar se a sessão ainda é válida (não expirou)
+                if (session.expires > Date.now()) {
+                    showNotification(`Bem-vindo de volta, ${session.name}!`, 'success');
+                    setTimeout(() => {
+                        loginUser(session.email);
+                    }, 1500);
+                } else {
+                    // Sessão expirada
+                    localStorage.removeItem('thesisAssistantSession');
+                }
+            }
+        }
+        
+        // ============================================
+        // FUNÇÕES DE AUTENTICAÇÃO
+        // ============================================
+        
+        // Login com e-mail e senha
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Validação básica
+            if (!email || !password) {
+                showNotification('Por favor, preencha todos os campos.', 'danger');
+                return;
+            }
+            
+            // Simular verificação de credenciais
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Salvar sessão se "Lembrar-me" estiver marcado
+                if (rememberMe) {
+                    const session = {
+                        email: user.email,
+                        name: user.name,
+                        expires: Date.now() + (7 * 24 * 60 * 60 * 1000) // 7 dias
+                    };
+                    localStorage.setItem('thesisAssistantSession', JSON.stringify(session));
+                }
+                
+                showNotification('Login realizado com sucesso!', 'success');
+                
+                // Simular delay de carregamento
+                setTimeout(() => {
+                    loginUser(email);
+                }, 1500);
+            } else {
+                showNotification('E-mail ou senha incorretos.', 'danger');
+            }
+        });
+        
+        // Login com redes sociais (simulação)
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const provider = this.classList.contains('google') ? 'Google' : 'Microsoft';
+                showNotification(`Redirecionando para login com ${provider}...`, 'warning');
+                
+                // Simular login social após delay
+                setTimeout(() => {
+                    showNotification(`Login com ${provider} realizado com sucesso!`, 'success');
+                    
+                    // Criar usuário social de exemplo
+                    const socialUser = {
+                        email: "usuario.social@email.com",
+                        name: "Usuário Social",
+                        institution: "Instituição Social",
+                        course: "graduation",
+                        avatar: "US"
+                    };
+                    
+                    // Salvar sessão
+                    const session = {
+                        email: socialUser.email,
+                        name: socialUser.name,
+                        expires: Date.now() + (7 * 24 * 60 * 60 * 1000)
+                    };
+                    localStorage.setItem('thesisAssistantSession', JSON.stringify(session));
+                    
+                    // Fazer login
+                    setTimeout(() => {
+                        loginUser(socialUser.email);
+                    }, 1000);
+                }, 2000);
+            });
+        });
+        
+        // Abrir modal de recuperação de senha
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            recoveryModal.classList.add('active');
+        });
+        
+        // Fechar modal de recuperação
+        function closeRecovery() {
+            recoveryModal.classList.remove('active');
+            recoveryForm.reset();
+        }
+        
+        closeRecoveryModal.addEventListener('click', closeRecovery);
+        cancelRecovery.addEventListener('click', closeRecovery);
+        
+        // Enviar recuperação de senha
+        recoveryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('recoveryEmail').value;
+            
+            if (!email) {
+                showNotification('Por favor, insira seu e-mail.', 'danger');
+                return;
+            }
+            
+            // Simular envio de e-mail
+            showNotification(`Link de recuperação enviado para ${email}`, 'success');
+            closeRecovery();
+        });
+        
+        // Abrir modal de registro
+        registerLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            registerModal.classList.add('active');
+        });
+        
+        // Fechar modal de registro
+        function closeRegister() {
+            registerModal.classList.remove('active');
+            registerForm.reset();
+        }
+        
+        closeRegisterModal.addEventListener('click', closeRegister);
+        cancelRegister.addEventListener('click', closeRegister);
+        
+        // Registrar nova conta
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const institution = document.getElementById('registerInstitution').value;
+            const course = document.getElementById('registerCourse').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            // Validações
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Por favor, preencha todos os campos obrigatórios.', 'danger');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('As senhas não coincidem.', 'danger');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('A senha deve ter pelo menos 6 caracteres.', 'danger');
+                return;
+            }
+            
+            // Verificar se o e-mail já está cadastrado
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                showNotification('Este e-mail já está cadastrado.', 'danger');
+                return;
+            }
+            
+            // Criar novo usuário (em uma aplicação real, isso seria uma chamada API)
+            const newUser = {
+                email: email,
+                password: password,
+                name: name,
+                institution: institution || "Não informado",
+                course: course || "graduation",
+                avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2)
+            };
+            
+            users.push(newUser);
+            
+            // Salvar sessão
+            const session = {
+                email: newUser.email,
+                name: newUser.name,
+                expires: Date.now() + (7 * 24 * 60 * 60 * 1000)
+            };
+            localStorage.setItem('thesisAssistantSession', JSON.stringify(session));
+            
+            showNotification('Conta criada com sucesso!', 'success');
+            closeRegister();
+            
+            // Fazer login automaticamente após cadastro
+            setTimeout(() => {
+                loginUser(email);
+            }, 1500);
+        });
+        
+        // ============================================
+        // FUNÇÃO PRINCIPAL DE LOGIN
+        // ============================================
+        
+        // Função para fazer login e carregar a aplicação principal
+        function loginUser(email) {
+            // Encontrar dados do usuário
+            currentUser = users.find(u => u.email === email) || {
+                email: email,
+                name: "Usuário Acadêmico",
+                institution: "Instituição de Ensino",
+                course: "phd",
+                avatar: "UA"
+            };
+            
+            // Esconder tela de login
+            loginContainer.style.display = 'none';
+            
+            // Carregar a aplicação principal
+            loadMainApp();
+            
+            // Mostrar aplicação
+            appContainer.classList.add('active');
+        }
+        
+        // ============================================
+        // APLICAÇÃO PRINCIPAL
+        // ============================================
+        
+        function loadMainApp() {
+            // HTML da aplicação principal
+            const appHTML = `
+                <!-- Sidebar -->
+                <div class="sidebar" id="sidebar">
+                    <div class="sidebar-header">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                        <h2>Assistente de Tese</h2>
+                    </div>
+                    
+                    <div class="sidebar-menu">
+                        <div class="menu-item active" data-tab="projects">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Meus Projetos</span>
+                        </div>
+                        <div class="menu-item" data-tab="editor">
+                            <i class="fas fa-edit"></i>
+                            <span>Editor de Texto ABNT</span>
+                        </div>
+                        <div class="menu-item" data-tab="library">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Biblioteca de Referências</span>
+                        </div>
+                        <div class="menu-item" data-tab="search">
+                            <i class="fas fa-search"></i>
+                            <span>Busca Acadêmica</span>
+                        </div>
+                        <div class="menu-item" data-tab="tasks">
+                            <i class="fas fa-tasks"></i>
+                            <span>Agendamento de Tarefas</span>
+                        </div>
+                        <div class="menu-item" data-tab="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Configurações</span>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="user-info">
+                            <div class="user-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <div style="font-weight: 600;">${currentUser.name}</div>
+                                <div style="font-size: 0.8rem; opacity: 0.8;">${currentUser.institution}</div>
+                            </div>
+                        </div>
+                        <button class="logout-btn" id="logoutBtn" style="margin-top: 15px; width: 100%; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sair</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="main-content">
+                    <!-- Topbar -->
+                    <div class="topbar">
+                        <div class="topbar-left">
+                            <div class="menu-toggle" id="menuToggle">
+                                <i class="fas fa-bars"></i>
+                            </div>
+                            <div class="document-info">
+                                <h3 id="currentDocument">Tese_Doutorado_v3.2.docx</h3>
+                                <div style="font-size: 0.8rem; color: #777;">Salvamento automático ativado • Última alteração: há 5 minutos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="globalSearch" placeholder="Buscar no aplicativo...">
+                        </div>
+                        
+                        <div class="user-info">
+                            <div class="notification-icon" style="position: relative; cursor: pointer;" id="notificationsBtn">
+                                <i class="fas fa-bell"></i>
+                                <span style="position: absolute; top: -5px; right: -5px; background-color: var(--danger-color); color: white; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">3</span>
+                            </div>
+                            <button class="toolbar-btn" id="saveButton" title="Salvar documento">
+                                <i class="fas fa-save"></i>
+                            </button>
+                            <button class="toolbar-btn abtn-format" id="abntFormat" title="Aplicar formatação ABNT">
+                                ABNT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="content-area">
+                        <!-- Conteúdo das abas será carregado aqui -->
+                        <div class="tab-content active" id="projectsTab">
+                            ${loadProjectsTab()}
+                        </div>
+                        <div class="tab-content" id="editorTab">
+                            ${loadEditorTab()}
+                        </div>
+                        <div class="tab-content" id="libraryTab">
+                            ${loadLibraryTab()}
+                        </div>
+                        <div class="tab-content" id="searchTab">
+                            ${loadSearchTab()}
+                        </div>
+                        <div class="tab-content" id="tasksTab">
+                            ${loadTasksTab()}
+                        </div>
+                        <div class="tab-content" id="settingsTab">
+                            ${loadSettingsTab()}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Inserir o HTML no container da aplicação
+            appContainer.innerHTML = appHTML;
+            
+            // Inicializar funcionalidades da aplicação
+            initializeApp();
+        }
+        
+        // ============================================
+        // FUNÇÕES PARA CARREGAR AS ABAS
+        // ============================================
+        
+        function loadProjectsTab() {
+            return `
+                <div class="projects-container">
+                    <div class="projects-header">
+                        <h2>Meus Projetos de Pesquisa</h2>
+                        <button class="action-btn primary" id="newProjectBtn">
+                            <i class="fas fa-plus"></i> Novo Projeto
+                        </button>
+                    </div>
+                    
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="project-title">Tese de Doutorado</div>
+                            <div class="project-description">
+                                Investigação sobre o desenvolvimento de aplicações acadêmicas especializadas para apoio à produção de trabalhos científicos.
+                            </div>
+                            <div class="project-meta">
+                                <div>145 páginas</div>
+                                <div>Última edição: 15/10/2023</div>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn primary" data-action="open">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                                <button class="action-btn secondary" data-action="export">
+                                    <i class="fas fa-download"></i> Exportar
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="project-title">Artigo: Ferramentas ABNT</div>
+                            <div class="project-description">
+                                Artigo sobre a importância de ferramentas de automação de formatação ABNT para a produtividade acadêmica.
+                            </div>
+                            <div class="project-meta">
+                                <div>18 páginas</div>
+                                <div>Última edição: 10/10/2023</div>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn primary" data-action="open">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                                <button class="action-btn secondary" data-action="export">
+                                    <i class="fas fa-download"></i> Exportar
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="project-title">Relatório de Pesquisa</div>
+                            <div class="project-description">
+                                Relatório parcial dos resultados obtidos na pesquisa sobre interfaces para ferramentas acadêmicas.
+                            </div>
+                            <div class="project-meta">
+                                <div>42 páginas</div>
+                                <div>Última edição: 05/10/2023</div>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn primary" data-action="open">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                                <button class="action-btn secondary" data-action="export">
+                                    <i class="fas fa-download"></i> Exportar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadEditorTab() {
+            return `
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <div class="toolbar-group">
+                            <button class="toolbar-btn" title="Negrito"><i class="fas fa-bold"></i></button>
+                            <button class="toolbar-btn" title="Itálico"><i class="fas fa-italic"></i></button>
+                            <button class="toolbar-btn" title="Sublinhado"><i class="fas fa-underline"></i></button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="toolbar-btn" title="Alinhar à esquerda"><i class="fas fa-align-left"></i></button>
+                            <button class="toolbar-btn" title="Centralizar"><i class="fas fa-align-center"></i></button>
+                            <button class="toolbar-btn" title="Alinhar à direita"><i class="fas fa-align-right"></i></button>
+                            <button class="toolbar-btn" title="Justificar"><i class="fas fa-align-justify"></i></button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="toolbar-btn" title="Lista numerada"><i class="fas fa-list-ol"></i></button>
+                            <button class="toolbar-btn" title="Lista com marcadores"><i class="fas fa-list-ul"></i></button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="toolbar-btn" title="Aumentar recuo"><i class="fas fa-indent"></i></button>
+                            <button class="toolbar-btn" title="Diminuir recuo"><i class="fas fa-outdent"></i></button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="toolbar-btn" title="Citação ABNT"><i class="fas fa-quote-right"></i></button>
+                            <button class="toolbar-btn" title="Referência bibliográfica"><i class="fas fa-book"></i></button>
+                            <button class="toolbar-btn" title="Nota de rodapé"><i class="fas fa-sticky-note"></i></button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button class="toolbar-btn" title="Correção ortográfica"><i class="fas fa-spell-check"></i></button>
+                            <button class="toolbar-btn" title="Contar palavras"><i class="fas fa-calculator"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="editor" id="textEditor" contenteditable="true" data-placeholder="Comece a escrever sua tese aqui... Utilize os botões acima para formatação ABNT.">
+                        <h1 style="text-align: center; margin-bottom: 30px;">TÍTULO DA TESE: UMA INVESTIGAÇÃO SOBRE O DESENVOLVIMENTO DE APLICAÇÕES ACADÊMICAS</h1>
+                        
+                        <h2 style="margin-top: 40px; margin-bottom: 20px;">1. INTRODUÇÃO</h2>
+                        
+                        <p style="text-align: justify; text-indent: 40px;">Este trabalho apresenta uma investigação sobre o desenvolvimento de aplicações acadêmicas especializadas para apoio à produção de trabalhos científicos. A normatização pela Associação Brasileira de Normas Técnicas (ABNT) estabelece diretrizes essenciais para a uniformização de documentos acadêmicos em instituições de ensino superior no Brasil.</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadLibraryTab() {
+            return `
+                <div class="library-container">
+                    <div class="library-header">
+                        <h2>Biblioteca de Referências</h2>
+                        <div>
+                            <button class="action-btn excel" id="exportExcelBtn" style="margin-right: 10px;">
+                                <i class="fas fa-file-excel"></i> Exportar Excel
+                            </button>
+                            <button class="action-btn primary" id="addReferenceBtn">
+                                <i class="fas fa-plus"></i> Adicionar Referência
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="library-search">
+                        <div class="search-box" style="flex: 1;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="referenceSearch" placeholder="Buscar na biblioteca...">
+                        </div>
+                        <div class="filter-options">
+                            <button class="filter-btn active" data-filter="all">Todas</button>
+                            <button class="filter-btn" data-filter="article">Artigos</button>
+                            <button class="filter-btn" data-filter="book">Livros</button>
+                            <button class="filter-btn" data-filter="thesis">Teses</button>
+                        </div>
+                    </div>
+                    
+                    <div class="document-grid" id="referencesGrid">
+                        <!-- Referências serão carregadas aqui via JavaScript -->
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadSearchTab() {
+            return `
+                <div class="search-container">
+                    <div class="search-header">
+                        <h2>Busca Acadêmica</h2>
+                        <div class="search-box" style="width: 300px;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="academicSearch" placeholder="Digite termos para busca...">
+                        </div>
+                    </div>
+                    
+                    <div class="search-categories">
+                        <button class="category-btn active" data-category="all">Todos</button>
+                        <button class="category-btn" data-category="multidisciplinary">Multidisciplinar</button>
+                        <button class="category-btn" data-category="open-access">Acesso Aberto</button>
+                        <button class="category-btn" data-category="theses">Teses & Dissertações</button>
+                        <button class="category-btn" data-category="brazil">Brasil</button>
+                        <button class="category-btn" data-category="health">Saúde & Biomedicina</button>
+                    </div>
+                    
+                    <div class="search-engines-grid" id="searchEnginesGrid">
+                        <!-- Motores de busca serão carregados aqui via JavaScript -->
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background-color: white; border-radius: 8px;">
+                        <h3 style="margin-bottom: 15px;">Como usar a busca acadêmica</h3>
+                        <p style="color: #666; margin-bottom: 15px; line-height: 1.6;">
+                            1. Digite seus termos de busca no campo acima<br>
+                            2. Clique em qualquer motor de busca para abrir em nova aba<br>
+                            3. Use os filtros por categoria para encontrar motores específicos<br>
+                            4. Os termos de busca serão automaticamente incluídos na URL<br>
+                            5. Salve os artigos encontrados na sua Biblioteca de Referências
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadTasksTab() {
+            return `
+                <div class="tasks-container">
+                    <h2 style="margin-bottom: 20px;">Agendamento de Tarefas</h2>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Tarefas da Tese</h3>
+                        <button class="action-btn primary">
+                            <i class="fas fa-plus"></i> Nova Tarefa
+                        </button>
+                    </div>
+                    
+                    <div class="task-list">
+                        <div class="task-item">
+                            <div class="task-checkbox checked">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-title">Revisar capítulo 3 - Metodologia</div>
+                                <div class="task-due">Concluído • Prazo: 10/10/2023</div>
+                            </div>
+                            <button class="toolbar-btn"><i class="fas fa-edit"></i></button>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                            </div>
+                            <div class="task-details">
+                                <div class="task-title">Formatar referências conforme ABNT</div>
+                                <div class="task-due">Em andamento • Prazo: 25/10/2023</div>
+                            </div>
+                            <button class="toolbar-btn"><i class="fas fa-edit"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadSettingsTab() {
+            return `
+                <div class="settings-container">
+                    <h2 style="margin-bottom: 20px;">Configurações do Assistente de Tese</h2>
+                    <div class="setting-group">
+                        <div class="setting-title">Editor de Texto</div>
+                        <div class="setting-option">
+                            <span>Salvamento automático</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-option">
+                            <span>Correção ortográfica automática</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <div class="setting-title">Formatação ABNT</div>
+                        <div class="setting-option">
+                            <span>Fonte padrão</span>
+                            <select style="padding: 5px 10px; border-radius: 4px; border: 1px solid #ddd;">
+                                <option selected>Times New Roman</option>
+                                <option>Arial</option>
+                            </select>
+                        </div>
+                        <div class="setting-option">
+                            <span>Tamanho da fonte</span>
+                            <select style="padding: 5px 10px; border-radius: 4px; border: 1px solid #ddd;">
+                                <option selected>12</option>
+                                <option>11</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // ============================================
+        // INICIALIZAÇÃO DA APLICAÇÃO
+        // ============================================
+        
+        function initializeApp() {
+            // Inicializar navegação entre abas
+            initTabNavigation();
+            
+            // Inicializar biblioteca
+            initLibrary();
+            
+            // Inicializar busca acadêmica
+            initAcademicSearch();
+            
+            // Inicializar botões e funcionalidades
+            initButtons();
+            
+            // Inicializar editor
+            initEditor();
+            
+            // Inicializar tarefas
+            initTasks();
+            
+            // Mostrar notificação
+            showNotification(`Bem-vindo, ${currentUser.name}! Todas as abas estão funcionando.`, 'success');
+        }
+        
+        function initTabNavigation() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remover classe active de todos os itens
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    // Adicionar classe active ao item clicado
+                    item.classList.add('active');
+                    
+                    // Esconder todas as abas
+                    tabContents.forEach(tab => tab.classList.remove('active'));
+                    
+                    // Mostrar a aba correspondente
+                    const tabId = item.getAttribute('data-tab');
+                    document.getElementById(`${tabId}Tab`).classList.add('active');
+                    
+                    // Fechar sidebar em telas pequenas
+                    if (window.innerWidth <= 1024) {
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                    
+                    // Mostrar notificação de troca de aba
+                    const tabNames = {
+                        'projects': 'Meus Projetos',
+                        'editor': 'Editor de Texto ABNT',
+                        'library': 'Biblioteca de Referências',
+                        'search': 'Busca Acadêmica',
+                        'tasks': 'Agendamento de Tarefas',
+                        'settings': 'Configurações'
+                    };
+                    
+                    showNotification(`Aba "${tabNames[tabId]}" carregada`, 'warning');
+                });
+            });
+        }
+        
+        function initLibrary() {
+            // Carregar referências
+            loadReferences();
+            
+            // Adicionar evento de busca
+            const referenceSearch = document.getElementById('referenceSearch');
+            if (referenceSearch) {
+                referenceSearch.addEventListener('input', function() {
+                    const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                    loadReferences(activeFilter, this.value);
+                });
+            }
+            
+            // Adicionar eventos aos filtros
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filter = this.getAttribute('data-filter');
+                    const searchText = referenceSearch ? referenceSearch.value : '';
+                    loadReferences(filter, searchText);
+                });
+            });
+            
+            // Botão para exportar Excel
+            const exportExcelBtn = document.getElementById('exportExcelBtn');
+            if (exportExcelBtn) {
+                exportExcelBtn.addEventListener('click', function() {
+                    excelExportModal.classList.add('active');
+                });
+            }
+            
+            // Botão para adicionar referência
+            const addReferenceBtn = document.getElementById('addReferenceBtn');
+            if (addReferenceBtn) {
+                addReferenceBtn.addEventListener('click', function() {
+                    showNotification('Abrindo formulário para adicionar referência...', 'warning');
+                });
+            }
+        }
+        
+        function loadReferences(filter = 'all', searchText = '') {
+            const referencesGrid = document.getElementById('referencesGrid');
+            if (!referencesGrid) return;
+            
+            referencesGrid.innerHTML = '';
+            
+            let filteredRefs = sampleReferences;
+            
+            if (filter !== 'all') {
+                filteredRefs = sampleReferences.filter(ref => ref.type === filter);
+            }
+            
+            // Aplicar busca se houver texto
+            if (searchText) {
+                const searchLower = searchText.toLowerCase();
+                filteredRefs = filteredRefs.filter(ref => 
+                    ref.authors.toLowerCase().includes(searchLower) ||
+                    ref.title.toLowerCase().includes(searchLower) ||
+                    ref.tags.toLowerCase().includes(searchLower) ||
+                    ref.source.toLowerCase().includes(searchLower)
+                );
+            }
+            
+            // Renderizar cada referência
+            filteredRefs.forEach(ref => {
+                const referenceCard = document.createElement('div');
+                referenceCard.className = 'reference-card';
+                
+                // Determinar cor baseada no tipo
+                const typeClass = ref.type === 'article' ? 'article' : 
+                                 ref.type === 'book' ? 'book' : 'thesis';
+                
+                const typeText = ref.type === 'article' ? 'Artigo' : 
+                                ref.type === 'book' ? 'Livro' : 'Tese';
+                
+                // Construir referência ABNT
+                const abntReference = `${ref.authors}. ${ref.title}. ${ref.source}, ${ref.year}, ${ref.pages}.`;
+                
+                referenceCard.innerHTML = `
+                    <div class="reference-type ${typeClass}">${typeText}</div>
+                    <div class="reference-content">
+                        ${abntReference}
+                    </div>
+                    <div class="reference-meta">
+                        <div>${ref.tags}</div>
+                        <div>Adicionado em ${ref.added}</div>
+                    </div>
+                    <div class="reference-actions">
+                        <button class="action-btn secondary" data-action="cite" data-id="${ref.id}">
+                            <i class="fas fa-quote-right"></i> Citar
+                        </button>
+                        <button class="action-btn secondary" data-action="edit" data-id="${ref.id}">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                    </div>
+                `;
+                
+                referencesGrid.appendChild(referenceCard);
+            });
+            
+            // Adicionar eventos aos botões das referências
+            document.querySelectorAll('[data-action="cite"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const refId = this.getAttribute('data-id');
+                    const reference = sampleReferences.find(r => r.id == refId);
+                    if (reference) {
+                        showNotification(`Citação "${reference.authors.split(';')[0].split(',')[0].toUpperCase()}, ${reference.year}" copiada para a área de transferência.`, 'success');
+                    }
+                });
+            });
+            
+            document.querySelectorAll('[data-action="edit"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const refId = this.getAttribute('data-id');
+                    showNotification(`Editando referência ${refId}`, 'warning');
+                });
+            });
+        }
+        
+        function initAcademicSearch() {
+            // Carregar motores de busca
+            loadSearchEngines();
+            
+            // Adicionar evento de busca
+            const academicSearch = document.getElementById('academicSearch');
+            if (academicSearch) {
+                academicSearch.addEventListener('keyup', function(e) {
+                    if (e.key === 'Enter') {
+                        const query = this.value.trim();
+                        if (query) {
+                            showNotification(`Buscando "${query}" nos motores de busca...`, 'warning');
+                        }
+                    }
+                });
+                
+                academicSearch.addEventListener('input', function() {
+                    // Atualizar a lista de motores em tempo real
+                    const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+                    loadSearchEngines(activeCategory, this.value);
+                });
+            }
+            
+            // Adicionar eventos aos filtros de categoria
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.getAttribute('data-category');
+                    const searchText = academicSearch ? academicSearch.value : '';
+                    loadSearchEngines(category, searchText);
+                });
+            });
+        }
+        
+        function loadSearchEngines(category = 'all', searchText = '') {
+            const searchEnginesGrid = document.getElementById('searchEnginesGrid');
+            if (!searchEnginesGrid) return;
+            
+            searchEnginesGrid.innerHTML = '';
+            
+            let filteredEngines = academicSearchEngines;
+            
+            // Filtrar por categoria
+            if (category !== 'all') {
+                filteredEngines = academicSearchEngines.filter(engine => {
+                    if (category === 'multidisciplinary') {
+                        return engine.area === 'Multidisciplinar';
+                    } else if (category === 'open-access') {
+                        return engine.area.includes('Acesso Aberto') || 
+                               engine.id === 'scihub' || 
+                               engine.id === 'doaj' ||
+                               engine.id === 'core';
+                    } else if (category === 'theses') {
+                        return engine.area.includes('Tese') || 
+                               engine.id === 'bdtd' || 
+                               engine.id === 'oatd';
+                    } else if (category === 'brazil') {
+                        return engine.area.includes('Brasil') || 
+                               engine.area.includes('Latino') ||
+                               engine.id === 'bdtd' ||
+                               engine.id === 'scielo' ||
+                               engine.id === 'capes';
+                    } else if (category === 'health') {
+                        return engine.area.includes('Saúde') || 
+                               engine.area.includes('Biomedicina') ||
+                               engine.id === 'pubmed';
+                    }
+                    return true;
+                });
+            }
+            
+            // Filtrar por texto de busca
+            if (searchText) {
+                const searchLower = searchText.toLowerCase();
+                filteredEngines = filteredEngines.filter(engine => 
+                    engine.name.toLowerCase().includes(searchLower) ||
+                    engine.description.toLowerCase().includes(searchLower) ||
+                    engine.area.toLowerCase().includes(searchLower)
+                );
+            }
+            
+            // Renderizar cada motor de busca
+            filteredEngines.forEach(engine => {
+                const searchEngine = document.createElement('a');
+                searchEngine.className = 'search-engine';
+                searchEngine.href = engine.url;
+                searchEngine.target = '_blank';
+                searchEngine.title = `Abrir ${engine.name}`;
+                
+                // Adicionar termos de busca à URL se houver
+                const academicSearch = document.getElementById('academicSearch');
+                if (academicSearch && academicSearch.value.trim()) {
+                    const query = encodeURIComponent(academicSearch.value.trim());
+                    
+                    // URLs específicas para cada motor de busca
+                    if (engine.id === 'google-scholar') {
+                        searchEngine.href = `https://scholar.google.com/scholar?q=${query}`;
+                    } else if (engine.id === 'semantic-scholar') {
+                        searchEngine.href = `https://www.semanticscholar.org/search?q=${query}`;
+                    } else if (engine.id === 'base') {
+                        searchEngine.href = `https://www.base-search.net/Search/Results?lookfor=${query}`;
+                    } else if (engine.id === 'core') {
+                        searchEngine.href = `https://core.ac.uk/search?q=${query}`;
+                    } else if (engine.id === 'scielo') {
+                        searchEngine.href = `https://search.scielo.org/?q=${query}&lang=pt`;
+                    } else if (engine.id === 'pubmed') {
+                        searchEngine.href = `https://pubmed.ncbi.nlm.nih.gov/?term=${query}`;
+                    } else if (engine.id === 'doaj') {
+                        searchEngine.href = `https://doaj.org/search?source=${query}`;
+                    } else if (engine.id === 'ieee') {
+                        searchEngine.href = `https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&queryText=${query}`;
+                    } else if (engine.id === 'springer') {
+                        searchEngine.href = `https://link.springer.com/search?query=${query}`;
+                    } else if (engine.id === 'scopus') {
+                        searchEngine.href = `https://www.scopus.com/results/results.uri?sort=plf-f&src=s&sid=fa5e0b80e4d291f21b3da3dfb5c8f7c6&sot=b&sdt=b&sl=${query.length*2}&s=TITLE-ABS-KEY(${query})&origin=searchbasic`;
+                    } else if (engine.id === 'bdtd') {
+                        searchEngine.href = `http://bdtd.ibict.br/vufind/Search/Results?lookfor=${query}`;
+                    } else if (engine.id === 'oatd') {
+                        searchEngine.href = `https://oatd.org/oatd/search?q=${query}`;
+                    } else if (engine.id === 'dialnet') {
+                        searchEngine.href = `https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO=${query}`;
+                    }
+                }
+                
+                searchEngine.innerHTML = `
+                    <div class="engine-icon ${engine.id}">
+                        <i class="${engine.icon}"></i>
+                    </div>
+                    <div class="engine-info">
+                        <div class="engine-name">${engine.name}</div>
+                        <div class="engine-description">${engine.description}</div>
+                        <div class="engine-area">${engine.area}</div>
+                    </div>
+                    <i class="fas fa-external-link-alt" style="color: #777; font-size: 0.9rem;"></i>
+                `;
+                
+                searchEnginesGrid.appendChild(searchEngine);
+            });
+            
+            // Mostrar mensagem se não houver resultados
+            if (filteredEngines.length === 0) {
+                searchEnginesGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background-color: white; border-radius: 8px;">
+                        <i class="fas fa-search fa-3x" style="color: #ddd; margin-bottom: 15px;"></i>
+                        <h3 style="color: #666; margin-bottom: 10px;">Nenhum motor de busca encontrado</h3>
+                        <p style="color: #999;">Tente usar outros termos de busca ou selecione uma categoria diferente.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function initButtons() {
+            // Botão de logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    if (confirm('Tem certeza que deseja sair?')) {
+                        // Remover sessão
+                        localStorage.removeItem('thesisAssistantSession');
+                        
+                        // Mostrar tela de login novamente
+                        appContainer.classList.remove('active');
+                        appContainer.innerHTML = '';
+                        loginContainer.style.display = 'flex';
+                        
+                        showNotification('Logout realizado com sucesso!', 'success');
+                    }
+                });
+            }
+            
+            // Botão de menu toggle (responsivo)
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Botão de salvar
+            const saveButton = document.getElementById('saveButton');
+            if (saveButton) {
+                saveButton.addEventListener('click', () => {
+                    showNotification('Documento salvo com sucesso!', 'success');
+                });
+            }
+            
+            // Botão de formatação ABNT
+            const abntFormatButton = document.getElementById('abntFormat');
+            if (abntFormatButton) {
+                abntFormatButton.addEventListener('click', () => {
+                    showNotification('Formatação ABNT aplicada ao documento!', 'success');
+                });
+            }
+            
+            // Busca global
+            const globalSearch = document.getElementById('globalSearch');
+            if (globalSearch) {
+                globalSearch.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') {
+                        const query = globalSearch.value.trim();
+                        if (query) {
+                            showNotification(`Buscando por "${query}" no aplicativo...`, 'warning');
+                        }
+                    }
+                });
+            }
+        }
+        
+        function initEditor() {
+            const textEditor = document.getElementById('textEditor');
+            if (!textEditor) return;
+            
+            // Adicionar eventos aos botões da barra de ferramentas
+            document.querySelectorAll('.editor-toolbar .toolbar-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.getAttribute('title');
+                    
+                    // Executar comando de formatação no editor
+                    if (command && textEditor) {
+                        document.execCommand(command.split(' ')[0].toLowerCase());
+                        textEditor.focus();
+                        
+                        // Feedback visual
+                        this.style.backgroundColor = 'var(--secondary-color)';
+                        this.style.color = 'white';
+                        setTimeout(() => {
+                            this.style.backgroundColor = '';
+                            this.style.color = '';
+                        }, 300);
+                    }
+                });
+            });
+        }
+        
+        function initTasks() {
+            // Marcar tarefas como concluídas
+            document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                    
+                    const taskTitle = this.closest('.task-item').querySelector('.task-title').textContent;
+                    if (this.classList.contains('checked')) {
+                        showNotification(`Tarefa "${taskTitle}" marcada como concluída!`, 'success');
+                    } else {
+                        showNotification(`Tarefa "${taskTitle}" marcada como pendente.`, 'warning');
+                    }
+                });
+            });
+        }
+        
+        // ============================================
+        // FUNÇÕES DE EXPORTAÇÃO EXCEL
+        // ============================================
+        
+        // Fechar modal de exportação Excel
+        function closeExcelExport() {
+            excelExportModal.classList.remove('active');
+        }
+        
+        closeExcelModal.addEventListener('click', closeExcelExport);
+        cancelExcelExport.addEventListener('click', closeExcelExport);
+        
+        // Função para exportar para Excel
+        function exportToExcel() {
+            // Obter opções selecionadas
+            const selectedFields = [];
+            document.querySelectorAll('.excel-option:checked').forEach(checkbox => {
+                selectedFields.push(checkbox.getAttribute('data-field'));
+            });
+            
+            if (selectedFields.length === 0) {
+                showNotification('Selecione pelo menos um campo para exportar.', 'danger');
+                return;
+            }
+            
+            const format = document.querySelector('input[name="excelFormat"]:checked').value;
+            const filename = document.getElementById('excelFilename').value || 'biblioteca_referencias';
+            
+            // Preparar dados para exportação
+            const excelData = sampleReferences.map(ref => {
+                const row = {};
+                
+                if (selectedFields.includes('reference')) {
+                    row['Referência (ABNT)'] = `${ref.authors}. ${ref.title}. ${ref.source}, ${ref.year}, ${ref.pages}.`;
+                }
+                
+                if (selectedFields.includes('authors')) {
+                    row['Autores'] = ref.authors;
+                }
+                
+                if (selectedFields.includes('title')) {
+                    row['Título'] = ref.title;
+                }
+                
+                if (selectedFields.includes('source')) {
+                    row['Fonte/Publicação'] = ref.source;
+                }
+                
+                if (selectedFields.includes('year')) {
+                    row['Ano'] = ref.year;
+                }
+                
+                if (selectedFields.includes('pages')) {
+                    row['Páginas'] = ref.pages;
+                }
+                
+                if (selectedFields.includes('doi')) {
+                    row['DOI/URL'] = ref.doi;
+                }
+                
+                if (selectedFields.includes('type')) {
+                    const typeText = ref.type === 'article' ? 'Artigo' : 
+                                    ref.type === 'book' ? 'Livro' : 'Tese';
+                    row['Tipo'] = typeText;
+                }
+                
+                if (selectedFields.includes('tags')) {
+                    row['Tags/Palavras-chave'] = ref.tags;
+                }
+                
+                if (selectedFields.includes('added')) {
+                    row['Data de Adição'] = ref.added;
+                }
+                
+                return row;
+            });
+            
+            // Criar worksheet
+            const ws = XLSX.utils.json_to_sheet(excelData);
+            
+            // Ajustar largura das colunas
+            const wscols = [];
+            Object.keys(excelData[0] || {}).forEach(key => {
+                wscols.push({wch: Math.max(key.length, 20)});
+            });
+            ws['!cols'] = wscols;
+            
+            // Criar workbook
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Biblioteca de Referências");
+            
+            // Gerar arquivo
+            const fileExtension = format === 'csv' ? 'csv' : 'xlsx';
+            const mimeType = format === 'csv' ? 'text/csv' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            const wbout = XLSX.write(wb, {bookType: format, type: 'array'});
+            
+            // Criar blob e download
+            const blob = new Blob([wbout], {type: mimeType});
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${filename}.${fileExtension}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Fechar modal e mostrar notificação
+            closeExcelExport();
+            showNotification(`Planilha exportada com sucesso! ${sampleReferences.length} referências exportadas.`, 'success');
+        }
+        
+        // Configurar evento de exportação Excel
+        confirmExcelExport.addEventListener('click', exportToExcel);
+        
+        // ============================================
+        // INICIALIZAÇÃO DA PÁGINA
+        // ============================================
+        
+        // Executar verificação ao carregar a página
+        document.addEventListener('DOMContentLoaded', checkExistingSession);
+    </script>
+</body>
+</html>
